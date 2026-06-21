@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — PancreScan AI</title>
+    <meta name="description" content="About the PancreScan AI pancreatic cancer detection system — model architecture, technology stack, and usage.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🔬</span>
+                <span class="logo-text">PancreScan<span class="logo-ai">AI</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Analyze</a>
+                <a href="/about" class="nav-link active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                About This Project
+            </div>
+            <h1 class="hero-title">PancreScan <span class="gradient-text">AI</span></h1>
+            <p class="hero-subtitle" style="max-width:700px;">
+                An AI-powered system for early detection of pancreatic cancer from CT scan images using deep learning and visual explainability.
+            </p>
+
+            <!-- Features Grid -->
+            <div class="about-grid">
+                <div class="glass-card about-card">
+                    <div class="about-card-icon">🧠</div>
+                    <h3>EfficientNetB0</h3>
+                    <p>State-of-the-art convolutional neural network architecture optimized for accuracy and efficiency. Pre-trained on ImageNet with transfer learning for medical imaging.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-card-icon">🔥</div>
+                    <h3>Grad-CAM</h3>
+                    <p>Gradient-weighted Class Activation Mapping provides visual explanations by highlighting the regions of the CT scan that most influence the model's prediction.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-card-icon">⚡</div>
+                    <h3>Real-Time Analysis</h3>
+                    <p>Instant prediction results with confidence scores and risk-level categorization. Upload a CT scan and receive analysis within seconds.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-card-icon">🛡️</div>
+                    <h3>Risk Assessment</h3>
+                    <p>Multi-tiered risk categorization system from Low to High risk, with color-coded indicators for quick clinical assessment support.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="glass-card tech-card">
+                <h2 class="section-title" style="text-align:left;">Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <span class="tech-badge">Backend</span>
+                        <span>Python · Flask · PyTorch</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-badge">Model</span>
+                        <span>EfficientNetB0 · Transfer Learning</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-badge">XAI</span>
+                        <span>Grad-CAM Visualization</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-badge">Frontend</span>
+                        <span>HTML5 · CSS3 · JavaScript</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-badge">Data</span>
+                        <span>OpenCV · Pillow · NumPy</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-badge">Design</span>
+                        <span>Glassmorphism · Animations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="glass-card">
+                <h2 class="section-title" style="text-align:left;">How It Works</h2>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Upload CT Scan</h4>
+                            <p>Drag and drop or browse to upload a pancreatic CT scan image in any common format.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>AI Analysis</h4>
+                            <p>The EfficientNetB0 model processes the image, extracting features and classifying the scan as Normal or Cancer.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Grad-CAM Visualization</h4>
+                            <p>A heatmap is generated showing which regions of the scan contributed most to the prediction, aiding interpretability.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Results & Assessment</h4>
+                            <p>Receive a detailed report with confidence scores, probability breakdown, risk level, and visual explanations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer" style="margin-top:2rem;">
+                <strong>⚠️ Research & Educational Use Only:</strong> This tool is a research prototype and should not be used for clinical diagnosis.
+                Always consult qualified medical professionals for healthcare decisions.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PancreScan AI — Pancreatic Cancer Detection System</p>
+            <p class="footer-sub">Powered by EfficientNetB0 · Grad-CAM · PyTorch · Flask</p>
+        </div>
+    </footer>
+</body>
+</html>

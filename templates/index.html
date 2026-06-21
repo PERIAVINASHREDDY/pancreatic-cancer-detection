@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PancreScan AI — Pancreatic Cancer Detection</title>
+    <meta name="description" content="AI-powered pancreatic cancer detection from CT scan images using deep learning and Grad-CAM explainability.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🔬</span>
+                <span class="logo-text">PancreScan<span class="logo-ai">AI</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Analyze</a>
+                <a href="/about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-Powered Medical Imaging
+            </div>
+            <h1 class="hero-title">
+                Pancreatic Cancer<br>
+                <span class="gradient-text">Detection System</span>
+            </h1>
+            <p class="hero-subtitle">
+                Upload CT scan images for instant AI analysis with Grad-CAM visual explanations.
+                Powered by EfficientNetB0 deep learning architecture.
+            </p>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="glass-card upload-card" id="upload-card">
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">Drop CT Scan Image Here</h3>
+                    <p class="upload-desc">or <span class="upload-browse">browse files</span></p>
+                    <p class="upload-formats">PNG, JPG, JPEG, BMP, TIFF — Max 16MB</p>
+                </div>
+
+                <!-- Preview -->
+                <div class="preview-container" id="preview-container" style="display:none;">
+                    <img id="preview-image" class="preview-image" alt="Preview">
+                    <div class="preview-actions">
+                        <button class="btn btn-secondary" id="btn-change">Change Image</button>
+                        <button class="btn btn-primary" id="btn-analyze">
+                            <span class="btn-icon">🧠</span> Analyze Scan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display:none;">
+        <div class="glass-card loading-card">
+            <div class="spinner"></div>
+            <h3>Analyzing CT Scan...</h3>
+            <p>Running EfficientNetB0 & Grad-CAM</p>
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display:none;">
+        <div class="container">
+            <h2 class="section-title">Analysis Results</h2>
+
+            <!-- Main Result Card -->
+            <div class="glass-card result-card" id="result-card">
+                <div class="result-header">
+                    <div class="result-prediction" id="result-prediction">
+                        <span class="result-icon" id="result-icon">✅</span>
+                        <div>
+                            <span class="result-label">Prediction</span>
+                            <span class="result-value" id="result-value">Normal</span>
+                        </div>
+                    </div>
+                    <div class="result-risk" id="result-risk">
+                        <span class="risk-badge" id="risk-badge">Low Risk</span>
+                    </div>
+                </div>
+
+                <!-- Confidence Bar -->
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Confidence</span>
+                        <span class="confidence-value" id="confidence-value">0%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Probabilities -->
+                <div class="probabilities">
+                    <div class="prob-item">
+                        <span class="prob-label">🟢 Normal</span>
+                        <div class="prob-bar-wrapper">
+                            <div class="prob-bar prob-bar-normal" id="prob-normal"></div>
+                        </div>
+                        <span class="prob-value" id="prob-normal-val">0%</span>
+                    </div>
+                    <div class="prob-item">
+                        <span class="prob-label">🔴 Cancer</span>
+                        <div class="prob-bar-wrapper">
+                            <div class="prob-bar prob-bar-cancer" id="prob-cancer"></div>
+                        </div>
+                        <span class="prob-value" id="prob-cancer-val">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Images Comparison -->
+            <div class="images-grid">
+                <div class="glass-card image-card">
+                    <h4 class="image-card-title">Original Scan</h4>
+                    <img id="original-image" class="result-image" alt="Original scan">
+                </div>
+                <div class="glass-card image-card">
+                    <h4 class="image-card-title">Grad-CAM Heatmap</h4>
+                    <img id="gradcam-image" class="result-image" alt="Grad-CAM heatmap">
+                    <p class="image-card-desc">Areas highlighted in red indicate regions of high influence on the prediction.</p>
+                </div>
+            </div>
+
+            <!-- Timestamp -->
+            <p class="result-timestamp" id="result-timestamp"></p>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <strong>⚠️ Medical Disclaimer:</strong> This tool is for research and educational purposes only.
+                It is NOT a substitute for professional medical diagnosis. Always consult qualified healthcare professionals.
+            </div>
+
+            <!-- Analyze Another -->
+            <div class="center-actions">
+                <button class="btn btn-primary btn-lg" id="btn-new-scan">
+                    <span class="btn-icon">🔬</span> Analyze Another Scan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PancreScan AI — Pancreatic Cancer Detection System</p>
+            <p class="footer-sub">Powered by EfficientNetB0 · Grad-CAM · PyTorch · Flask</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
